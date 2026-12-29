@@ -23,7 +23,7 @@ The official FD001 test set contains 100 test engines and is evaluated at each e
 
 ## Reproducibility status
 
-The archived result files and dataset checksums were checked against the documented outputs during the latest audit. A complete fresh end-to-end rerun of the full three-model comparison was **not** completed in that audit session. Do not interpret the archived outputs as a fresh independent reproduction.
+The repository includes archived result files and SHA-256 checksum manifests. During the current review, the checksum values have **not** yet been independently recomputed from the dataset files currently stored on GitHub. A complete fresh end-to-end rerun of the full three-model comparison was **not** completed in this audit. Do not interpret the archived outputs as a fresh independent reproduction.
 
 ## Dataset
 
