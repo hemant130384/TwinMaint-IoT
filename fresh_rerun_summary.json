@@ -1,0 +1,73 @@
+{
+  "dataset": "NASA C-MAPSS FD001",
+  "protocol": "Exact seed-42 engine-disjoint 80/10/10 split; Extra Trees 400 trees; trailing five-cycle sensor statistics; train RUL capped at 125 cycles.",
+  "fit_engines": 80,
+  "selection_engines": 10,
+  "calibration_engines": 10,
+  "test_engines": 100,
+  "fit_seconds": 9.604793310165405,
+  "selection_MAE_capped": 7.85665270018622,
+  "calibration_engine_max_residuals": {
+    "23": 35.921666666666695,
+    "31": 40.55166666666666,
+    "34": 23.668333333333322,
+    "40": 20.27833333333333,
+    "45": 45.42999999999998,
+    "54": 20.33499999999998,
+    "74": 47.646666666666704,
+    "77": 45.153333333333336,
+    "84": 65.20499999999998,
+    "91": 32.68833333333333
+  },
+  "engine_level_q90_cycles": 65.20499999999998,
+  "finite_sample_rank": 10,
+  "official_test_terminal_snapshot": {
+    "engines": 100,
+    "MAE": 13.945750000000002,
+    "RMSE": 19.06149271947096,
+    "R2": 0.789595864856012,
+    "NASA_asymmetric_score_sum": 626.8163158560834
+  },
+  "terminal_interval": {
+    "empirical_coverage": 1.0,
+    "mean_width_cycles": 117.80536666666661
+  },
+  "alert_sensitivity": [
+    {
+      "threshold": 20,
+      "engines_alerted": 13,
+      "first_alert_true_RUL_0_to_30": 13,
+      "first_alert_earlier_than_30": 0,
+      "no_alert_in_observed_prefix": 87
+    },
+    {
+      "threshold": 30,
+      "engines_alerted": 19,
+      "first_alert_true_RUL_0_to_30": 11,
+      "first_alert_earlier_than_30": 8,
+      "no_alert_in_observed_prefix": 81
+    },
+    {
+      "threshold": 40,
+      "engines_alerted": 22,
+      "first_alert_true_RUL_0_to_30": 8,
+      "first_alert_earlier_than_30": 14,
+      "no_alert_in_observed_prefix": 78
+    },
+    {
+      "threshold": 50,
+      "engines_alerted": 31,
+      "first_alert_true_RUL_0_to_30": 5,
+      "first_alert_earlier_than_30": 26,
+      "no_alert_in_observed_prefix": 69
+    },
+    {
+      "threshold": 60,
+      "engines_alerted": 37,
+      "first_alert_true_RUL_0_to_30": 3,
+      "first_alert_earlier_than_30": 34,
+      "no_alert_in_observed_prefix": 63
+    }
+  ],
+  "runtime_total_seconds": 12.104641675949097
+}
