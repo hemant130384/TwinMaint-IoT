@@ -1,4 +1,4 @@
-import json, time
+import argparse, json, time
 from pathlib import Path
 import numpy as np, pandas as pd
 from sklearn.ensemble import ExtraTreesRegressor, RandomForestRegressor, HistGradientBoostingRegressor
@@ -6,7 +6,14 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import make_pipeline
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-D=Path('/mnt/data/nasa_fd001'); O=Path('/mnt/data/nasa_fd001_results'); O.mkdir(exist_ok=True)
+ROOT=Path(__file__).resolve().parent
+ap=argparse.ArgumentParser(description='Repeated engine-disjoint validation on NASA C-MAPSS FD001.')
+ap.add_argument('--data_dir',default=str(ROOT),help='Directory containing train_FD001.txt (default: repository root).')
+ap.add_argument('--out_dir',default=str(ROOT/'repeated_validation_outputs'),help='Directory for validation outputs.')
+args=ap.parse_args()
+D=Path(args.data_dir); O=Path(args.out_dir); O.mkdir(parents=True,exist_ok=True)
+if not (D/'train_FD001.txt').is_file():
+    raise FileNotFoundError(f'train_FD001.txt not found in data directory: {D}')
 cols=['unit','cycle']+[f'op{i}' for i in range(1,4)]+[f's{i}' for i in range(1,22)]
 sensors=[f's{i}' for i in range(1,22)]
 tr=pd.read_csv(D/'train_FD001.txt',sep=r'\s+',header=None,names=cols,engine='python').sort_values(['unit','cycle']).reset_index(drop=True)
@@ -37,6 +44,6 @@ for seed in seeds:
 df=pd.DataFrame(results); df.to_csv(O/'repeated_group_validation_results.csv',index=False)
 summary=df.groupby('model').agg(repeats=('seed','count'),MAE_mean=('MAE_capped','mean'),MAE_sd=('MAE_capped','std'),RMSE_mean=('RMSE_capped','mean'),RMSE_sd=('RMSE_capped','std'),R2_mean=('R2_capped','mean'),R2_sd=('R2_capped','std'),fit_seconds_mean=('fit_seconds','mean')).reset_index()
 summary.to_csv(O/'repeated_group_validation_summary.csv',index=False)
-meta={'dataset':'NASA C-MAPSS FD001 authentic train_FD001.txt','protocol':'Five repeated engine-disjoint GroupShuffleSplit holdouts; each repeat trains on 80 engines and validates on 20 engines. RUL targets capped at 125 cycles. Trailing 5-cycle sensor mean/std features.','seeds':seeds,'models':'Freshly trained models with identical 100-tree budgets for Extra Trees and Random Forest; HistGradientBoosting uses 180 boosting iterations.','selection_only':True,'official_test_used':False,'warning':'These are repeated validation results, not official test performance. Validation engines overlap across repeats by design; scores are repeated holdout estimates, not independent external test replications.'}
+meta={'dataset':'NASA C-MAPSS FD001 authentic train_FD001.txt','protocol':'Three repeated engine-disjoint GroupShuffleSplit holdouts; each repeat trains on approximately 80% of engines and validates on approximately 20%. RUL targets capped at 125 cycles. Trailing 5-cycle sensor mean/std features.','seeds':seeds,'models':'Extra Trees with 100 trees, min_samples_leaf=2 and max_features=0.8; a fresh model is fitted for each seed.','selection_only':True,'official_test_used':False,'warning':'These are repeated validation results, not official test performance. Validation engines overlap across repeats by design; scores are repeated holdout estimates, not independent external test replications.'}
 (O/'repeated_group_validation_metadata.json').write_text(json.dumps(meta,indent=2))
 print('\nSUMMARY\n',summary.to_string(index=False),flush=True)

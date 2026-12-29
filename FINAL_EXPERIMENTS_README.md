@@ -49,11 +49,12 @@ The larger calibration sample yields a substantially wider interval than the ear
 
 ## Reproduction
 
-From the repository root, install numpy, pandas, scikit-learn and run:
+From the repository root, install the dependencies listed in `requirements.txt` and run:
 
 ```bash
-python final_experiments/twinmaint_fd001_validated.py --data_dir NASA_CMAPSS_FD001 --output_dir final_experiments/matched_run
-python final_experiments/extended_validation.py
+python twinmaint_fd001_validated.py --data_dir . --output_dir results_fd001
+python extended_validation.py
+python repeated_group_validation.py --data_dir . --out_dir repeated_validation_outputs
 ```
 
-The extended script writes five-fold GroupKFold results and the 70/10/20 calibration sensitivity outputs to `final_experiments/`.
+The first command runs the three-model comparison. The second runs five-fold GroupKFold and the separate 70/10/20 calibration sensitivity protocol, writing outputs to `extended_validation_outputs/`. The third runs the repeated engine-disjoint validation script (three configured seeds: 11, 23 and 37) and writes outputs to `repeated_validation_outputs/`. These commands can be run independently; the extended scripts are additional validation protocols, not replacements for the main comparison.

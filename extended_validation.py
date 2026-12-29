@@ -8,10 +8,10 @@ from sklearn.model_selection import GroupKFold, GroupShuffleSplit
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from twinmaint_fd001_validated import  read_cmapss, add_train_target, add_features, SENSORS, COLS
 
-ROOT=Path(__file__).resolve().parent.parent
-DATA=ROOT/'NASA_CMAPSS_FD001'
-OUT=Path(__file__).resolve().parent
-OUT.mkdir(exist_ok=True)
+ROOT=Path(__file__).resolve().parent
+DATA=ROOT
+OUT=ROOT/'extended_validation_outputs'
+OUT.mkdir(parents=True, exist_ok=True)
 train=add_train_target(read_cmapss(DATA/'train_FD001.txt'),125)
 variable=[c for c in SENSORS if train[c].nunique(dropna=False)>1]
 train, feats=add_features(train,variable,5)

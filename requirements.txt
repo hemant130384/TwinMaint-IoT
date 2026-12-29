@@ -1,6 +1,7 @@
-# Core runtime dependencies for the experiment scripts.
-numpy
-pandas
-scikit-learn
-matplotlib
-joblib
+# Runtime dependencies used in the verified Python 3.11 CI environment.
+# Pin direct dependencies so future reruns do not silently adopt new releases.
+numpy==2.4.6
+pandas==3.1.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+joblib==1.6.0
