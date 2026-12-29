@@ -1,0 +1,13 @@
+{
+  "dataset": "NASA C-MAPSS FD001 authentic train_FD001.txt",
+  "protocol": "Five repeated engine-disjoint GroupShuffleSplit holdouts; each repeat trains on 80 engines and validates on 20 engines. RUL targets capped at 125 cycles. Trailing 5-cycle sensor mean/std features.",
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "models": "Freshly trained models with identical 100-tree budgets for Extra Trees and Random Forest; HistGradientBoosting uses 180 boosting iterations.",
+  "selection_only": true,
+  "official_test_used": false,
+  "warning": "These are repeated validation results, not official test performance. Validation engines overlap across repeats by design; scores are repeated holdout estimates, not independent external test replications."
+}

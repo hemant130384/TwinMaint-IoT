@@ -1,0 +1,208 @@
+{
+  "dataset": "NASA C-MAPSS FD001",
+  "seed": 42,
+  "rul_cap_training_only": 125.0,
+  "rolling_window_cycles": 5,
+  "fit_engines": 80,
+  "selection_engines": 10,
+  "calibration_engines": 10,
+  "test_engines": 100,
+  "fit_rows": 16561,
+  "test_rows": 13096,
+  "features": [
+    "s2",
+    "s2_rollmean5",
+    "s2_rollstd5",
+    "s3",
+    "s3_rollmean5",
+    "s3_rollstd5",
+    "s4",
+    "s4_rollmean5",
+    "s4_rollstd5",
+    "s6",
+    "s6_rollmean5",
+    "s6_rollstd5",
+    "s7",
+    "s7_rollmean5",
+    "s7_rollstd5",
+    "s8",
+    "s8_rollmean5",
+    "s8_rollstd5",
+    "s9",
+    "s9_rollmean5",
+    "s9_rollstd5",
+    "s11",
+    "s11_rollmean5",
+    "s11_rollstd5",
+    "s12",
+    "s12_rollmean5",
+    "s12_rollstd5",
+    "s13",
+    "s13_rollmean5",
+    "s13_rollstd5",
+    "s14",
+    "s14_rollmean5",
+    "s14_rollstd5",
+    "s15",
+    "s15_rollmean5",
+    "s15_rollstd5",
+    "s17",
+    "s17_rollmean5",
+    "s17_rollstd5",
+    "s20",
+    "s20_rollmean5",
+    "s20_rollstd5",
+    "s21",
+    "s21_rollmean5",
+    "s21_rollstd5",
+    "op1",
+    "op2",
+    "op3",
+    "cycle"
+  ],
+  "source_file_sha256": {
+    "train_FD001.txt": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+    "test_FD001.txt": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
+    "RUL_FD001.txt": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+  },
+  "conformal_alpha": 0.1,
+  "maintenance_horizon_cycles": 30,
+  "alert_rule": "first point prediction <= 30 cycles; uncertainty interval reported separately",
+  "models": {
+    "random_forest": {
+      "selection_capped_target": {
+        "MAE": 8.364614258898303,
+        "RMSE": 12.428329018805993,
+        "R2": 0.9103669190908997,
+        "NASA_asymmetric_score": 6287.611475320996
+      },
+      "selection_uncapped_target": {
+        "MAE": 30.00148576727819,
+        "RMSE": 43.86140471284346,
+        "R2": 0.570868631660199,
+        "NASA_asymmetric_score": 1376166.9132313088
+      },
+      "conformal_calibration": {
+        "alpha": 0.1,
+        "nominal_coverage": 0.9,
+        "absolute_residual_quantile": 31.48495734126982,
+        "calibration_rows": 1922,
+        "calibration_engines": 10
+      }
+    },
+    "extra_trees": {
+      "selection_capped_target": {
+        "MAE": 7.8164728817504665,
+        "RMSE": 11.414302903535926,
+        "R2": 0.9243965477080138,
+        "NASA_asymmetric_score": 4665.754835956357
+      },
+      "selection_uncapped_target": {
+        "MAE": 29.45334439013035,
+        "RMSE": 43.55038105506316,
+        "R2": 0.5769330423693118,
+        "NASA_asymmetric_score": 1369837.1004140745
+      },
+      "conformal_calibration": {
+        "alpha": 0.1,
+        "nominal_coverage": 0.9,
+        "absolute_residual_quantile": 31.150416666666644,
+        "calibration_rows": 1922,
+        "calibration_engines": 10
+      }
+    },
+    "hist_gradient_boosting": {
+      "selection_capped_target": {
+        "MAE": 8.544180413770404,
+        "RMSE": 12.766338532417024,
+        "R2": 0.9054251733482931,
+        "NASA_asymmetric_score": 7212.937437958066
+      },
+      "selection_uncapped_target": {
+        "MAE": 30.0788100252151,
+        "RMSE": 43.852058610851024,
+        "R2": 0.5710514930280524,
+        "NASA_asymmetric_score": 1332014.7545082693
+      },
+      "conformal_calibration": {
+        "alpha": 0.1,
+        "nominal_coverage": 0.9,
+        "absolute_residual_quantile": 31.880213802206413,
+        "calibration_rows": 1922,
+        "calibration_engines": 10
+      }
+    }
+  },
+  "selected_model_by_selection_MAE": "extra_trees",
+  "selected_model_test_all_cycles": {
+    "MAE": 42.45464534336184,
+    "RMSE": 57.58578196495626,
+    "R2": 0.0466497511696945,
+    "NASA_asymmetric_score": 403830271.22494817,
+    "conformal_empirical_coverage": 0.4999236408063531,
+    "mean_interval_width": 62.14219332238846
+  },
+  "maintenance_alert_evaluation": {
+    "warning_horizon_cycles": 30,
+    "alert_rule": "first point prediction <= 30 cycles",
+    "engines_with_alert": 19,
+    "first_alert_true_RUL_0_to_30": 11,
+    "first_alert_earlier_than_30": 8,
+    "engines_without_alert_in_observed_test_prefix": 81,
+    "interpretation": "No-alert cases are not confirmed misses because official test trajectories are truncated."
+  },
+  "official_test_terminal_snapshot": {
+    "engines": 100,
+    "MAE_cycles": 13.82525,
+    "RMSE_cycles": 18.9669107991,
+    "R2": 0.7916787085,
+    "NASA_asymmetric_score_sum": 601.4120977946
+  },
+  "engine_level_uncertainty_diagnostic": {
+    "calibration_engines": 10,
+    "nominal_coverage": 0.9,
+    "finite_sample_order_rank": 10,
+    "q_cycles": 61.26791666666667,
+    "terminal_test_empirical_coverage": 1.0,
+    "mean_interval_width_cycles": 111.37753333333336,
+    "caveat": "Exploratory and very wide; small calibration sample and complete-run calibration versus truncated test prefixes limit formal coverage interpretation.",
+    "interval_width_definition": "mean of (upper-lower) after clipping lower and upper endpoints at zero"
+  },
+  "fresh_reproducibility_check_100_tree": {
+    "status": "completed",
+    "model": "ExtraTreesRegressor",
+    "n_estimators": 100,
+    "same_seed_42_engine_disjoint_80_10_10_split": true,
+    "fit_engines": 80,
+    "selection_engines": 10,
+    "calibration_engines": 10,
+    "test_engines": 100,
+    "selection_MAE_capped_cycles": 7.85665270018622,
+    "official_test_terminal_MAE_cycles": 13.945750000000002,
+    "official_test_terminal_RMSE_cycles": 19.06149271947096,
+    "official_test_terminal_R2": 0.789595864856012,
+    "engine_level_q90_cycles": 65.20499999999998,
+    "note": "Fresh 100-tree sensitivity/reproducibility run; not a replacement for the paper 400-tree headline experiment."
+  },
+  "full_400_tree_three_model_fresh_rerun_status": "not_completed_within_available_execution_window",
+  "full_rerun_note": "Do not claim the exact 400-tree three-model headline pipeline has been freshly rerun.",
+  "fresh_clean_rerun_400_tree": {
+    "status": "completed",
+    "seed": 42,
+    "fit_engines": 80,
+    "selection_engines": 10,
+    "calibration_engines": 10,
+    "test_engines": 100,
+    "selection_MAE_capped": 7.8164728817504665,
+    "official_test_terminal_snapshot": {
+      "MAE": 13.825249999999997,
+      "RMSE": 18.96691079908419,
+      "R2": 0.7916787085368713,
+      "NASA_asymmetric_score_sum": 601.4120977945872
+    },
+    "engine_level_q90_cycles": 61.26791666666667,
+    "terminal_interval_empirical_coverage": 1.0,
+    "terminal_interval_mean_width_cycles_zero_clipped": 111.37753333333336,
+    "note": "Fresh rerun of the selected Extra Trees 400-tree configuration; it reproduced the paper headline metrics. The separate full multi-model runner was not completed within the available execution window."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "protocol": "same engine-disjoint 80/10/10 split, seed 42; training RUL cap 125; trailing 5-cycle features",
+  "selection_results": [
+    {
+      "model": "Random Forest compact (150 trees)",
+      "selection_MAE_capped": 8.367919722020513,
+      "selection_RMSE_capped": 12.436350356807846,
+      "selection_R2_capped": 0.9102511820109241,
+      "fit_seconds": 27.12227988243103
+    },
+    {
+      "model": "HistGradientBoosting",
+      "selection_MAE_capped": 8.541443187005305,
+      "selection_RMSE_capped": 12.752152381279059,
+      "selection_R2_capped": 0.9056352425625396,
+      "fit_seconds": 1.4473230838775635
+    },
+    {
+      "model": "Extra Trees (original 400-tree fit)",
+      "selection_MAE_capped": 7.8164728817504665,
+      "selection_RMSE_capped": 11.414302903535926,
+      "selection_R2_capped": 0.9243965477080138,
+      "fit_seconds": "previous completed run"
+    }
+  ],
+  "official_test_terminal_metrics_extra_trees": {
+    "MAE": 13.825249999999993,
+    "RMSE": 18.96691079908419,
+    "R2": 0.7916787085368713
+  },
+  "caveat": "Compact RF/HGB models are sensitivity baselines with reduced iteration counts; original published-internal comparison used RF 400 trees, ET 400 trees, HGB 250 iterations. The official test set is not used for model selection."
+}
