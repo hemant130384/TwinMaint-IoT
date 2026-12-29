@@ -4,6 +4,13 @@
 
 This repository is the reproducibility companion for an offline predictive-maintenance research prototype evaluated on the NASA C-MAPSS FD001 benchmark.
 
+## Manuscript
+
+- [Manuscript (Word)](TwinMaint-IoT%20Manuscript.docx)
+- [Manuscript (PDF)](TwinMaint-IoT%20Manuscript.pdf)
+
+Use the PDF for convenient reading and the Word file for editorial review.
+
 ## Scope and limitations
 
 The digital-twin architecture is proposed; this work does not claim a fully operational digital twin, live physical-asset synchronisation, two-way control, live telemetry integration, or field-validated maintenance deployment.
@@ -20,16 +27,20 @@ The archived result files and dataset checksums were checked against the documen
 
 ## Dataset
 
-NASA C-MAPSS FD001 is a simulated turbofan run-to-failure benchmark, not live engine telemetry. Dataset provenance and SHA-256 checksums are documented alongside the data files. Primary dataset record: https://doi.org/10.5281/zenodo.15346912. Reuse is subject to the source dataset terms.
+NASA C-MAPSS FD001 is a simulated turbofan run-to-failure benchmark, not live engine telemetry. The FD001 data files are stored in `NASA_CMAPSS_FD001/`; dataset provenance and SHA-256 checksums are documented in the repository. Primary dataset record: https://doi.org/10.5281/zenodo.15346912. Reuse is subject to the source dataset terms.
 
 ## Repository contents
 
-The repository is intended to contain the audited manuscript, dataset and provenance/checksums, experiment scripts/configurations, result files, and supporting documentation. Each item should be traceable to the protocols described in the manuscript.
+- **Manuscript:** Word and PDF files linked above.
+- **Dataset:** NASA C-MAPSS FD001 files and checksums.
+- **Code:** Python scripts and `requirements.txt`.
+- **Results:** benchmark metrics, predictions, validation outputs and diagnostic files.
+- **Documentation:** data provenance, reproducibility status, reference-verification notes and publication declarations.
 
 ## Citation
 
-See `CITATION.cff` when available. Cite the NASA C-MAPSS dataset record (DOI: 10.5281/zenodo.15346912) where appropriate.
+See [CITATION.cff](CITATION.cff) for the software/repository citation metadata. Cite the NASA C-MAPSS dataset record (DOI: 10.5281/zenodo.15346912) where appropriate.
 
 ## License
 
-No software or manuscript reuse license is declared here. The absence of a license does not grant permission to reuse copyrighted material. Dataset reuse remains subject to its source terms.
+The [MIT License](LICENSE) applies only to original source-code files authored for this project, as specified in the license file. It does not license the manuscript, NASA dataset, third-party materials, figures or other research outputs. Those remain subject to their respective terms.
