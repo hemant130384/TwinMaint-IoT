@@ -1,0 +1,6 @@
+# Core runtime dependencies for the experiment scripts.
+numpy
+pandas
+scikit-learn
+matplotlib
+joblib
