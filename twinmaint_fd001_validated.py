@@ -3,8 +3,8 @@ TwinMaint-IoT — leakage-aware C-MAPSS FD001 baseline experiment runner.
 
 Input files:
   train_FD001.txt, test_FD001.txt, RUL_FD001.txt
-Run:
-  python twinmaint_fd001_validated.py --data_dir ./CMAPSS --output_dir ./results_fd001
+Run from the repository root (the NASA data files are stored here):
+  python twinmaint_fd001_validated.py --data_dir . --output_dir results_fd001
 
 Important:
 - This script does NOT claim a digital-twin deployment. It evaluates RUL models and
