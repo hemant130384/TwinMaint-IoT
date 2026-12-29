@@ -4,7 +4,7 @@ Audit updated: 29 December 2026.
 
 ## 1. Repository and execution status
 
-PR #1 was merged into `main` (merge commit `82afabc5a86d812770a6c81063122567bbd603c6`). The follow-up review branch is `audit-protocol-docs-2026-12-29`; its changes are not yet part of `main`.
+PR #1 was merged into `main` (merge commit `82afabc5a86d812770a6c81063122567bbd603c6`). PR #2, from `audit-protocol-docs-2026-12-29`, was subsequently squash-merged into `main` on 29 December 2026 (merge commit `640be66f749a1ac9db2fa10bdae5be4fa8804114`).
 
 Pinned GitHub Actions run [52575273897](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52575273897) completed successfully. It compiled and ran the main FD001 benchmark, five-fold grouped validation, the 70/10/20 calibration sensitivity and three-seed repeated grouped holdouts, then uploaded experiment outputs. Artifact SHA-256: `3eecd9dbc26be75017da86c25a956a629fc6e68d720579f567860a28895384e4`. This confirms execution in that GitHub-hosted environment; it is not an independent clean-machine reproduction or external validation. Direct dependencies are pinned, but transitive dependency locking and a separate clean-machine reproduction remain outstanding.
 
@@ -52,8 +52,7 @@ DOI `10.5281/zenodo.15346912` identifies the NASA dataset, not the TwinMaint-IoT
 
 ## 6. Outstanding checks before submission
 
-- Obtain and inspect a fresh CI run triggered by the follow-up branch/PR; the earlier pinned run validates the previously archived code, not automatically the branch changes.
-- Merge the review branch only after CI and review are successful.
+- Trigger and inspect a fresh CI run on merged `main` commit `640be66f749a1ac9db2fa10bdae5be4fa8804114`; no run is currently reported for that commit.
 - Upload the corrected local DOCX/PDF to GitHub only after final file-level verification; then verify downloaded GitHub blobs match the local files.
 - Complete sentence-level claim-to-reference review and apply the selected journal's author instructions.
 - Create and verify a versioned software release/archive and software DOI only if the authors choose to publish one.
