@@ -29,6 +29,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+      - name: Record runtime versions
+        run: |
+          python --version
+          python -m pip freeze
       - name: Compile all experiment scripts
         run: |
           python -m py_compile twinmaint_fd001_validated.py extended_validation.py repeated_group_validation.py
@@ -38,3 +42,13 @@ jobs:
         run: python extended_validation.py
       - name: Run repeated group validation
         run: python repeated_group_validation.py --data_dir . --out_dir ci_repeated_validation_outputs
+      - name: Upload fresh experiment outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: twinmaint-fd001-experiment-outputs-${{ github.run_id }}
+          path: |
+            ci_results_fd001/
+            extended_validation_outputs/
+            ci_repeated_validation_outputs/
+          if-no-files-found: error
+          retention-days: 90
