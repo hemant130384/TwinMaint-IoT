@@ -72,3 +72,12 @@ This is a metadata cross-check, not a full scholarly assessment of whether every
 - PR #1 remains a draft review PR; it has not been merged to main.
 
 A successful CI run establishes execution in the recorded environment. It does not establish independent external validation, deployment readiness, or a fully operational digital twin.
+
+
+## 6. Pinned-dependency reproduction confirmation
+
+A second complete GitHub Actions run, [52574018303](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52574018303), completed successfully using the direct dependency versions pinned in `requirements.txt`. Python compilation, the main three-model benchmark, five-fold GroupKFold, the 70/10/20 calibration sensitivity, repeated group validation, and artifact upload all passed. The resulting artifact is `twinmaint-fd001-experiment-outputs-52574018303` (132,843,407 bytes; SHA-256 digest `4b70af058a64e008873400cf061d1ff84e1ba1c28c5c8bee518baa2639cb3ea7`) and is retained by GitHub Actions until 29 March 2027.
+
+The pinned run's headline metrics reproduce the preceding artifact to displayed precision: Extra Trees official-test MAE 13.6785708, RMSE 18.8025810, R² 0.7952729; five-fold GroupKFold MAE 11.0805810 ± 0.6913988, RMSE 16.2791079 ± 0.7418232, R² 0.8471455 ± 0.0136341; repeated three-seed holdout MAE 11.2680235 ± 0.1857348, RMSE 16.6815539 ± 0.4821514, R² 0.8385169 ± 0.0081360. This establishes repeatability across these two runs with the pinned direct dependencies and same GitHub-hosted runner environment; it is not independent replication on a separate machine or proof of deployment performance.
+
+The downloadable pinned-run artifact is linked from the run page above. The earlier artifact-enabled run [52573506353](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52573506353) also completed successfully. The direct requirements are pinned; transitive dependency locking and a separate clean-machine reproduction remain outside the current verification.
