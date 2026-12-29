@@ -27,15 +27,9 @@ Extra Trees is selected by validation MAE. Random Forest has slightly lower test
 - Same features and 125-cycle training cap.
 - Each training engine appears in validation exactly once; no engine crosses fit/validation within a fold.
 
-| Fold | MAE | RMSE | R² |
-|---|---:|---:|---:|
-| 1 | 11.9910 | 17.224? | — |
-| 2 | 10.9514 | — | — |
-| 3 | 11.4556 | — | — |
-| 4 | 10.1436 | — | — |
-| 5 | 10.8614 | — | — |
+The five-fold aggregate (mean ± sample SD) is MAE 11.0806 ± 0.6914; RMSE 16.2791 ± 0.7418; R² 0.8471 ± 0.0136. Fold-level values are retained in the pinned-run artifact rather than duplicated here. These are fold dispersion summaries, not confidence intervals or external validation.
 
-Mean ± sample SD: MAE 11.0806 ± 0.6914; RMSE 16.2791 ± 0.7418; R² 0.8471 ± 0.0136. Fold-level RMSE/R² are available in the archived workflow artifact; this README intentionally reports only verified aggregate values rather than retaining outdated fold-level values. These are fold dispersion summaries, not confidence intervals or external validation.
+These are fold dispersion summaries, not confidence intervals or external validation.
 
 ## 3. Larger engine-level calibration sensitivity
 
