@@ -21,7 +21,7 @@
 
 ## Revised manuscript status
 
-A corrected local Word manuscript and regenerated nine-page A4 PDF are available in the working files, but they have not yet replaced the repository copies. During the final protocol check, the two passages that had called the 10-engine partition “selection” were corrected to “auxiliary validation”. The corrected manuscript's figures and tables were checked for sequential captions and page fit.
+A corrected local Word manuscript and regenerated nine-page A4 PDF are available in the working files, but they have not yet replaced the repository copies. The local reconciled revision now also records fresh GitHub Actions run 52586504513 and its verification scope; its scientific result tables were checked against the fresh artifact. During the final protocol check, the two passages that had called the 10-engine partition “selection” were corrected to “auxiliary validation”. The corrected manuscript's figures and tables were checked for sequential captions and page fit.
 
 The eight bibliography entries have undergone a metadata cross-check. Sentence-level source support and journal-specific formatting remain outstanding. PR #2 is merged. No fresh GitHub Actions run is currently reported for merge commit `640be66f749a1ac9db2fa10bdae5be4fa8804114`; the earlier pinned run does not automatically validate the merged documentation/code changes.
 
