@@ -1,4 +1,4 @@
-import json, time
+import argparse, json, time
 from pathlib import Path
 import numpy as np, pandas as pd
 from sklearn.ensemble import ExtraTreesRegressor, RandomForestRegressor, HistGradientBoostingRegressor
@@ -6,7 +6,14 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import make_pipeline
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-D=Path('/mnt/data/nasa_fd001'); O=Path('/mnt/data/nasa_fd001_results'); O.mkdir(exist_ok=True)
+ROOT=Path(__file__).resolve().parent
+ap=argparse.ArgumentParser(description='Repeated engine-disjoint validation on NASA C-MAPSS FD001.')
+ap.add_argument('--data_dir',default=str(ROOT),help='Directory containing train_FD001.txt (default: repository root).')
+ap.add_argument('--out_dir',default=str(ROOT/'repeated_validation_outputs'),help='Directory for validation outputs.')
+args=ap.parse_args()
+D=Path(args.data_dir); O=Path(args.out_dir); O.mkdir(parents=True,exist_ok=True)
+if not (D/'train_FD001.txt').is_file():
+    raise FileNotFoundError(f'train_FD001.txt not found in data directory: {D}')
 cols=['unit','cycle']+[f'op{i}' for i in range(1,4)]+[f's{i}' for i in range(1,22)]
 sensors=[f's{i}' for i in range(1,22)]
 tr=pd.read_csv(D/'train_FD001.txt',sep=r'\s+',header=None,names=cols,engine='python').sort_values(['unit','cycle']).reset_index(drop=True)
