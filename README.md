@@ -23,7 +23,9 @@ The official FD001 test set contains 100 test engines and is evaluated at each e
 
 ## Reproducibility status
 
-The repository includes archived result files and SHA-256 checksum manifests. During the current review, the checksum values have **not** yet been independently recomputed from the dataset files currently stored on GitHub. A complete fresh end-to-end rerun of the full three-model comparison was **not** completed in this audit. Do not interpret the archived outputs as a fresh independent reproduction.
+A fresh GitHub Actions run on the review branch completed all three experiment scripts successfully (Python 3.11). The run executed the three-model FD001 benchmark, five-fold grouped validation, the separate 70/10/20 calibration sensitivity, and three repeated engine-group holdouts. Fresh benchmark metrics differ slightly from the archived metrics; both are retained pending documented reconciliation. The run's console logs are available in the [GitHub Actions run](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52572544696). A subsequent verification run is configured to pin direct Python dependencies and upload generated experiment outputs as a workflow artifact; that artifact-enabled run must pass before claiming archived downloadable outputs.
+
+The dataset SHA-256 values were independently recomputed from the repository files and match both checksum manifests. The manuscript files were not modified. The CI run demonstrates successful execution in its recorded environment; it is not independent external validation, proof of deployment performance, or evidence of a fully operational digital twin.
 
 ## Dataset
 
