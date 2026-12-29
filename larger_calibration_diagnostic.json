@@ -1,0 +1,40 @@
+{
+  "protocol": "70 fit / 10 model-selection / 20 engine-level calibration, all engine-disjoint; Extra Trees 400 trees; seed 42; q90 max-residual finite-sample order statistic; official test evaluated only after calibration",
+  "fit_engines": 70,
+  "selection_engines": 10,
+  "calibration_engines": 20,
+  "calibration_engine_max_residuals": {
+    "1": 66.29458333333336,
+    "5": 143.27208333333334,
+    "11": 114.00708333333333,
+    "13": 38.18333333333331,
+    "19": 34.7,
+    "23": 43.00499999999998,
+    "27": 31.827083333333334,
+    "31": 108.08458333333333,
+    "32": 73.93333333333334,
+    "34": 70.16666666666669,
+    "43": 81.29666666666664,
+    "45": 42.78208333333332,
+    "56": 149.62916666666666,
+    "70": 46.238333333333344,
+    "71": 82.81833333333334,
+    "74": 43.9558333333333,
+    "77": 40.322083333333325,
+    "78": 105.01833333333335,
+    "91": 26.081249999999997,
+    "97": 76.58416666666666
+  },
+  "finite_sample_rank": 19,
+  "q90_cycles": 143.27208333333334,
+  "official_test_terminal_snapshot": {
+    "MAE": 13.85813333333334,
+    "RMSE": 18.808393781102097,
+    "R2": 0.7951462712500121,
+    "NASA_asymmetric_score_sum": 595.2672970264144
+  },
+  "terminal_test_empirical_coverage": 1.0,
+  "mean_zero_clipped_interval_width_cycles": 218.04683333333335,
+  "runtime_seconds": 15.883314847946167,
+  "caveat": "This is a separate 70/10/20 sensitivity protocol, not a direct replacement for the 80/10/10 headline model. Empirical coverage on one benchmark test set is not a formal deployment guarantee; exchangeability remains an assumption."
+}

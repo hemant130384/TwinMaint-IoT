@@ -1,0 +1,60 @@
+{
+  "protocol": "5-fold GroupKFold by engine; Extra Trees 100 trees; seed 42; 5-cycle trailing features; training RUL cap 125; no official test used",
+  "folds": [
+    {
+      "fold": 1,
+      "fit_engines": 80,
+      "validation_engines": 20,
+      "MAE": 11.610724110032363,
+      "RMSE": 16.45516361017727,
+      "R2": 0.8441176397272743
+    },
+    {
+      "fold": 2,
+      "fit_engines": 80,
+      "validation_engines": 20,
+      "MAE": 11.626544277764335,
+      "RMSE": 16.82936920231721,
+      "R2": 0.8368644248820845
+    },
+    {
+      "fold": 3,
+      "fit_engines": 80,
+      "validation_engines": 20,
+      "MAE": 9.335214089513654,
+      "RMSE": 13.763558249338434,
+      "R2": 0.8909175170824558
+    },
+    {
+      "fold": 4,
+      "fit_engines": 80,
+      "validation_engines": 20,
+      "MAE": 12.109814949494949,
+      "RMSE": 17.52842056364156,
+      "R2": 0.8230859958971972
+    },
+    {
+      "fold": 5,
+      "fit_engines": 80,
+      "validation_engines": 20,
+      "MAE": 10.003575236249093,
+      "RMSE": 15.545523725926218,
+      "R2": 0.8608378155320795
+    }
+  ],
+  "summary": {
+    "MAE": {
+      "mean": 10.937174532610879,
+      "sd": 1.198109983839456
+    },
+    "RMSE": {
+      "mean": 16.024407070280137,
+      "sd": 1.4522687825902043
+    },
+    "R2": {
+      "mean": 0.8511646786242182,
+      "sd": 0.02605968237102153
+    }
+  },
+  "runtime_seconds": 24.60090184211731
+}
