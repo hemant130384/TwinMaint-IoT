@@ -12,15 +12,19 @@
 ## Completed verification
 
 - Independently recomputed SHA-256 values for `train_FD001.txt`, `test_FD001.txt`, and `RUL_FD001.txt`; all three match both repository checksum manifests.
-- GitHub Actions run [52572544696](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52572544696) completed successfully on Python 3.11.
-- All three experiment scripts executed successfully: the main three-model benchmark, extended validation (five-fold GroupKFold and 70/10/20 calibration sensitivity), and repeated group validation (seeds 11, 23, 37).
-- Python syntax compilation passed.
+- GitHub Actions run [52572544696](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52572544696) completed successfully, executing all three experiment scripts.
+- Artifact-enabled run [52573506353](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52573506353) completed successfully and uploaded fresh experiment outputs.
+- Pinned-dependency run [52574018303](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52574018303) completed successfully, including compilation, all experiment protocols and artifact upload.
+- Fresh headline metrics reproduced to displayed precision across the artifact-enabled and pinned-dependency runs.
+- Direct dependencies are pinned in `requirements.txt`.
 - Manuscript DOCX and PDF blob identities are unchanged between `main` and the review branch.
 
-## Remaining
+## Findings and remaining publication actions
 
-- The fresh metrics differ slightly from archived results. The discrepancy is documented in `FINAL_EXPERIMENTS_README.md`; archived files have not been overwritten.
-- A follow-up CI run is configured to pin the direct dependencies and upload all fresh output folders as a 90-day GitHub Actions artifact. Its completion and artifact availability must be checked before marking output archival complete.
-- Final manuscript-to-results and reference verification still require a separate line-by-line audit. No manuscript edits are included in this branch.
+- Fresh experiment metrics differ slightly from the previously archived manuscript results. The differences and authoritative fresh metrics are documented in `docs/REPRODUCIBILITY_AND_MANUSCRIPT_AUDIT.md`; the old manuscript and archived result files have not been overwritten.
+- The manuscript's abstract, results tables, discussion and conclusion still need author-approved alignment to one selected results set. No manuscript edits are included in this branch.
+- Reference metadata was cross-checked; sentence-level support and target-journal citation formatting remain to be confirmed.
+- No GitHub release or TwinMaint-IoT software Zenodo archive/DOI has been created. DOI `10.5281/zenodo.15346912` is the NASA dataset DOI, not the software DOI.
+- PR #1 remains a draft review PR and has not been merged into `main`.
 
-A successful run confirms that the scripts executed in the recorded environment; it does not establish independent external validation, deployment readiness, or a fully operational digital twin.
+A successful CI run confirms execution and repeatability in the recorded GitHub-hosted environment. It does not establish independent external validation, deployment readiness, or a fully operational digital twin.
