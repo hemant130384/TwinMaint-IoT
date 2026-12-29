@@ -1,0 +1,6 @@
+prediction_threshold_cycles,engines_alerted,first_alert_with_true_RUL_0_to_30,first_alert_earlier_than_30,no_alert_in_observed_test_prefix,median_true_RUL_at_first_alert
+20,14,13,1,86,18.5
+30,19,11,8,81,28.0
+40,22,7,15,78,33.5
+50,32,6,26,68,44.0
+60,37,3,34,63,55.0

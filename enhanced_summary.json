@@ -1,0 +1,76 @@
+{
+  "dataset": "NASA C-MAPSS FD001",
+  "source": "Zenodo 10.5281/zenodo.15346912",
+  "existing_partition": {
+    "fit_engines": 80,
+    "selection_engines": 10,
+    "calibration_engines": 10,
+    "official_test_engines": 100
+  },
+  "selected_model": "Extra Trees",
+  "selection_validation_MAE_capped_RUL": 7.8164728817504665,
+  "official_test_terminal_snapshot": {
+    "MAE_cycles": 13.82525,
+    "RMSE_cycles": 18.9669107991,
+    "R2": 0.7916787085,
+    "NASA_asymmetric_score_sum": 601.4120977946
+  },
+  "row_level_conformal": {
+    "nominal": 0.9,
+    "q_cycles": 31.1504166667,
+    "warning": "row-level residual calibration ignores within-engine temporal dependence; not relied on for final interval claims"
+  },
+  "engine_level_max_residual_calibration": {
+    "calibration_engines": 10,
+    "nominal_coverage": 0.9,
+    "finite_sample_order_rank": 10,
+    "q_cycles": 61.26791666666667,
+    "terminal_test_empirical_coverage": 1.0,
+    "mean_interval_width_cycles": 122.53583333333334,
+    "warning": "only 10 calibration engines; max-residual quantile is highly conservative and empirical coverage on 100 test terminal snapshots is not a formal proof of deployment coverage"
+  },
+  "alert_policy": "first point prediction <=30 cycles; uncertainty interval displayed separately, not used as an impossible upper-bound gate",
+  "alert_sensitivity": [
+    {
+      "prediction_threshold_cycles": 20,
+      "engines_alerted": 14,
+      "first_alert_with_true_RUL_0_to_30": 13,
+      "first_alert_earlier_than_30": 1,
+      "no_alert_in_observed_test_prefix": 86,
+      "median_true_RUL_at_first_alert": 18.5
+    },
+    {
+      "prediction_threshold_cycles": 30,
+      "engines_alerted": 19,
+      "first_alert_with_true_RUL_0_to_30": 11,
+      "first_alert_earlier_than_30": 8,
+      "no_alert_in_observed_test_prefix": 81,
+      "median_true_RUL_at_first_alert": 28.0
+    },
+    {
+      "prediction_threshold_cycles": 40,
+      "engines_alerted": 22,
+      "first_alert_with_true_RUL_0_to_30": 7,
+      "first_alert_earlier_than_30": 15,
+      "no_alert_in_observed_test_prefix": 78,
+      "median_true_RUL_at_first_alert": 33.5
+    },
+    {
+      "prediction_threshold_cycles": 50,
+      "engines_alerted": 32,
+      "first_alert_with_true_RUL_0_to_30": 6,
+      "first_alert_earlier_than_30": 26,
+      "no_alert_in_observed_test_prefix": 68,
+      "median_true_RUL_at_first_alert": 44.0
+    },
+    {
+      "prediction_threshold_cycles": 60,
+      "engines_alerted": 37,
+      "first_alert_with_true_RUL_0_to_30": 3,
+      "first_alert_earlier_than_30": 34,
+      "no_alert_in_observed_test_prefix": 63,
+      "median_true_RUL_at_first_alert": 55.0
+    }
+  ],
+  "interpretation": "At the fixed 30-cycle point-estimate threshold, 19/100 test engines generated an alert in the observed prefix; 11 first alerts occurred with true RUL 0\u201330 cycles, 8 occurred earlier than 30 cycles, and 81 had no alert in the observed test prefix. This is retrospective evaluation, not a deployed policy result."
+}
