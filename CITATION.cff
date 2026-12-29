@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use the research code or artifacts, please cite the associated manuscript."
+title: "A Digital-Twin-Oriented Predictive Maintenance Framework for Industrial IoT: A Benchmark Evaluation Using NASA C-MAPSS FD001"
+authors:
+  - family-names: Kumar
+    given-names: Hemant
+version: 1.0.0
+type: software
