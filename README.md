@@ -27,7 +27,7 @@ The archived result files and dataset checksums were checked against the documen
 
 ## Dataset
 
-NASA C-MAPSS FD001 is a simulated turbofan run-to-failure benchmark, not live engine telemetry. The FD001 data files are stored in `NASA_CMAPSS_FD001/`; dataset provenance and SHA-256 checksums are documented in the repository. Primary dataset record: https://doi.org/10.5281/zenodo.15346912. Reuse is subject to the source dataset terms.
+NASA C-MAPSS FD001 is a simulated turbofan run-to-failure benchmark, not live engine telemetry. The FD001 data files (`train_FD001.txt`, `test_FD001.txt`, `RUL_FD001.txt` and `readme.txt`) are currently stored in the repository root; dataset provenance and SHA-256 checksums are documented in the repository. Primary dataset record: https://doi.org/10.5281/zenodo.15346912. Reuse is subject to the source dataset terms.
 
 ## Repository contents
 
