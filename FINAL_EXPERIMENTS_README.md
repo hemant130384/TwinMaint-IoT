@@ -1,6 +1,6 @@
 # Experimental results and reproduction — TwinMaint-IoT
 
-All experiments use the authentic NASA C-MAPSS FD001 files included in the repository. The official test set is the same fixed 100-engine test set across protocols; repeated use of that set does not create independent external replications. The metrics below are from the pinned-dependency GitHub Actions run [52575273897](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52575273897), unless otherwise stated.
+All experiments use the authentic NASA C-MAPSS FD001 files included in the repository. The official test set is the same fixed 100-engine test set across protocols; repeated use of that set does not create independent external replications. The metrics below are from the fresh GitHub Actions run [52586504513](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52586504513). This run completed successfully on a pull-request branch; it is not a post-merge main-branch run or independent clean-machine reproduction. The compact machine-readable snapshot is in [`results_52586504513/`](https://github.com/hemant130384/TwinMaint-IoT/tree/main/results_52586504513), with protocol and provenance details in [`docs/RESULTS_RECONCILIATION_2026-12-30.md`](https://github.com/hemant130384/TwinMaint-IoT/blob/main/docs/RESULTS_RECONCILIATION_2026-12-30.md).
 
 ## 1. Common-protocol three-model comparison
 
