@@ -1,0 +1,8 @@
+{
+  "protocol": "5-fold GroupKFold by engine; Extra Trees 100 trees; seed 42; 5-cycle trailing features; training RUL cap 125; no official test used",
+  "summary": {
+    "MAE": {"mean": 11.0805810105001, "sd": 0.6913988068967584},
+    "RMSE": {"mean": 16.279107890712996, "sd": 0.7418232238568112},
+    "R2": {"mean": 0.8471454543856833, "sd": 0.013634052407318846}
+  }
+}
