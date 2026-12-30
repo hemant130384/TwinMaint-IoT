@@ -7,23 +7,22 @@ Audit updated: 30 December 2026.
 - Project overview, citation metadata, licence, dataset provenance and publication declarations.
 - Python experiment scripts, direct requirements and transitive dependency lock.
 - NASA C-MAPSS FD001 files and checksum manifests.
-- Historical root-level outputs and authoritative compact result snapshot in `results_52586504513/`.
+- Historical root-level outputs and compact fresh result snapshot in `results_52586504513/`.
 - Reproducibility and reference-audit documentation.
 - Earlier archived Word/PDF manuscript binaries. These are not the latest final-submission copies.
 
 ## Verified
 
-- Run 52586504513 completed successfully on a pull-request merge ref; all dependency, compile, benchmark, extended-validation, repeated-validation and artifact-upload steps passed.
-- Artifact ID 18172607054 was downloaded and inspected. Its ZIP SHA-256 was independently recomputed and matches GitHub's digest: `027555b71ccdf6c8013ca576ea9e52a392c935399ab4f3d7141d319537902f24`.
-- The artifact contains 16 files, including three fitted model files, prediction-level outputs, replay state and validation results.
-- Dataset hashes in the run metrics match the repository manifests.
-- README and reproducibility documentation now distinguish authoritative fresh results from older root-level outputs.
-- The workflow has been updated to run on main pushes and use `requirements-lock.txt`.
+- Initial fresh PR run 52586504513 passed and its artifact ZIP hash was independently verified.
+- Final-main run [52711981779](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52711981779) completed successfully using `requirements-lock.txt`. Dependency installation, runtime capture, compilation, main benchmark, extended validation, repeated group validation and artifact upload all passed.
+- Main-run artifact ID 18224023692 was downloaded and inspected. Its ZIP SHA-256 was independently recomputed and matches GitHub's digest: `e7ba958d0bbbcccbf5a6623426803d7b7e893763719badf228916985c9b4244c`.
+- Main-run metrics reproduce the authoritative manuscript metrics to the reported precision. Dataset hashes match the repository manifests.
+- README and reproducibility documentation distinguish authoritative fresh results from older root-level outputs.
+- Workflow now runs on main pushes and relevant pull requests using the complete captured dependency lock.
 
 ## Not yet complete
 
-- A post-update final-main workflow run has not yet been confirmed and inspected.
-- A separate clean-machine reproduction remains outstanding.
+- A separate clean-machine reproduction remains outstanding; CI is a repeat run in GitHub-hosted infrastructure, not an independent environment.
 - The local final-submission DOCX/PDF have not yet replaced the archived GitHub manuscript binaries; exact binary upload verification remains pending.
 - Journal-specific formatting and a final target-journal check remain pending.
 - No TwinMaint-IoT software release or software DOI has been created.
