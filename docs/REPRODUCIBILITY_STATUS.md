@@ -15,7 +15,7 @@ The repository contains the three FD001 source files. The SHA-256 values recorde
 - test_FD001.txt: 3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851
 - RUL_FD001.txt: a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca
 
-The successful run 52586504513 independently computed the same hashes and wrote them to its metrics output. FD001 is simulated turbofan run-to-failure data; the 100 official test trajectories are truncated prefixes with one terminal RUL label each.
+The successful main run 52711981779 and clean-environment run 52717758883 independently recorded matching dataset hashes. FD001 is simulated turbofan run-to-failure data; the 100 official test trajectories are truncated prefixes with one terminal RUL label each.
 
 ## Distinct evaluation protocols
 
@@ -29,18 +29,20 @@ These protocols are not interchangeable and their results must not be pooled.
 
 ## Authoritative fresh CI results
 
-GitHub Actions run 52586504513 completed successfully on a pull-request branch. The subsequent locked main-branch run [52711981779](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52711981779) completed successfully on 30 December 2026. The main-branch run used the captured complete dependency lock and passed dependency installation, runtime capture, compilation, the main three-model benchmark, extended validation, repeated group validation and artifact upload.
+The locked main-branch run [52711981779](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52711981779) completed successfully on 30 December 2026. It passed dependency installation, runtime capture, compilation, the main three-model benchmark, extended validation, repeated group validation and artifact upload.
 
-The main-run artifact (ID 18224023692; 132,843,939 bytes) was downloaded and inspected. Its ZIP SHA-256 was independently recomputed as `e7ba958d0bbbcccbf5a6623426803d7b7e893763719badf228916985c9b4244c`, matching GitHub's recorded artifact digest. The run reproduced the manuscript metrics to reported precision. Dataset hashes match the repository manifests. This is a repeat execution in GitHub-hosted infrastructure, not a separately provisioned clean-machine reproduction. The artifact contains 16 files, including fitted model files, predictions, replay state and validation outputs.
+A separate clean-environment reproduction [52717758883](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52717758883) also completed successfully on a fresh GitHub-hosted Ubuntu 26.04 VM using Python 3.11.18 and a newly created virtual environment. It installed the locked dependencies and passed compilation, the primary benchmark, extended validation, repeated grouped validation and artifact upload. Artifact ID 18227810206 (132,844,122 bytes) was downloaded and its SHA-256 independently recomputed as `fef193e8d3396b38a0bec72f286af6cc12b26a54ebc78096f421921ffbc49a0c`, matching GitHub's digest.
+
+The clean-environment results and dataset hashes match the authoritative main run to reported precision. This supports computational reproducibility in the documented GitHub-hosted environment; it is not independent research-group replication, cross-platform validation or industrial validation.
 
 ## Historical outputs
 
-Older root-level metric files are retained for traceability. They do not all represent run 52586504513 and must not be treated as the current headline results. The current compact snapshot is under results_52586504513/; the historical 80/10/10 results remain separately labelled and reported.
+Older root-level metric files are retained for traceability. They do not all represent the current main-branch run and must not be treated as the current headline results. The compact historical snapshot remains under results_52586504513/; the historical 80/10/10 results remain separately labelled.
 
 ## Remaining release gates
 
-- Run and inspect the reproducibility workflow on the final merged main commit using the complete dependency lock.
-- Confirm the new run's metrics and data hashes match the final manuscript and repository snapshot.
-- Complete a separately documented clean-environment reproduction if claiming clean-machine reproducibility.
 - Replace the archived GitHub DOCX/PDF with the final-submission copies and verify the uploaded binaries byte-for-byte.
-- Create a versioned software release and software DOI only after these gates. DOI 10.5281/zenodo.15346912 is the NASA dataset DOI, not a software DOI.
+- Create a versioned software release and software DOI only after manuscript binary replacement and final release checks.
+- Journal-specific formatting remains outside this repository-finalisation step and can be completed after a target journal is selected.
+
+DOI 10.5281/zenodo.15346912 is the NASA dataset DOI, not a software DOI. No TwinMaint-IoT software DOI has been created.
