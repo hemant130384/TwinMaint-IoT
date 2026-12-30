@@ -16,7 +16,7 @@ The digital-twin architecture is proposed; the implemented work is an offline pr
 
 The repository reports distinct protocols: the historical 80/10/10 Extra Trees calibration and alert analysis; the common-split 80/20 three-model comparison; five-fold engine-grouped validation; the separate 70/10/20 calibration sensitivity; and three repeated engine-group holdouts. Results from these protocols must not be pooled. Extra Trees is selected using validation MAE in the three-model comparison; official test metrics are descriptive and are not used to re-select the model.
 
-In the 70/10/20 sensitivity, the 10-engine partition is auxiliary validation only and is not used for tuning or model selection. The official FD001 test set contains 100 truncated test engines and is evaluated at each engine's terminal observed snapshot. Calibration intervals are wide; benchmark coverage is not a deployment guarantee.
+In the 70/10/20 sensitivity, the 10-engine partition is auxiliary validation only and is not used for tuning or model selection. TThe official FD001 test set contains 100 truncated test engines and is evaluated at each engine's terminal observed snapshot. Calibration intervals are wide; benchmark coverage is not a deployment guarantee.
 
 ## Authoritative experiment record
 
