@@ -29,14 +29,9 @@ These protocols are not interchangeable and their results must not be pooled.
 
 ## Authoritative fresh CI results
 
-GitHub Actions run 52586504513 completed successfully on a pull-request merge ref. All steps passed: dependency installation, Python compilation, the main three-model benchmark, extended validation, repeated grouped validation and artifact upload. It is not a post-merge main-branch run or independent clean-machine reproduction.
+GitHub Actions run 52586504513 completed successfully on a pull-request branch. The subsequent locked main-branch run [52711981779](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52711981779) completed successfully on 30 December 2026. The main-branch run used the captured complete dependency lock and passed dependency installation, runtime capture, compilation, the main three-model benchmark, extended validation, repeated group validation and artifact upload.
 
-- Common 80/20 Extra Trees: validation MAE 9.6191; terminal test MAE 13.6786, RMSE 18.8026, R² 0.7953, NASA score 603.0076.
-- Five-fold GroupKFold: MAE 11.0806 ± 0.6914; RMSE 16.2791 ± 0.7418; R² 0.8471 ± 0.0136 (mean ± sample SD).
-- Repeated holdouts: MAE 11.2680 ± 0.1857; RMSE 16.6816 ± 0.4822; R² 0.8385 ± 0.0081 (mean ± sample SD).
-- 70/10/20: q90 143.2721 cycles; empirical terminal test coverage 100/100; mean zero-clipped interval width 218.0538 cycles; test MAE 13.8415, RMSE 18.7862, R² 0.7956. The interval is wide and exchangeability is uncertain because calibration trajectories are complete while test trajectories are truncated.
-
-The artifact ZIP SHA-256 was independently recomputed as 027555b71ccdf6c8013ca576ea9e52a392c935399ab4f3d7141d319537902f24, matching GitHub's recorded artifact digest. The artifact contains 16 files, including fitted model files, predictions, replay state and validation outputs.
+The main-run artifact (ID 18224023692; 132,843,939 bytes) was downloaded and inspected. Its ZIP SHA-256 was independently recomputed as `e7ba958d0bbbcccbf5a6623426803d7b7e893763719badf228916985c9b4244c`, matching GitHub's recorded artifact digest. The run reproduced the manuscript metrics to reported precision. Dataset hashes match the repository manifests. This is a repeat execution in GitHub-hosted infrastructure, not a separately provisioned clean-machine reproduction. The artifact contains 16 files, including fitted model files, predictions, replay state and validation outputs.
 
 ## Historical outputs
 
