@@ -22,7 +22,7 @@ Audit updated: 30 December 2026.
 
 ## Not yet complete
 
-- A separate clean-machine reproduction remains outstanding; CI is a repeat run in GitHub-hosted infrastructure, not an independent environment.
+- **Completed:** fresh-runner clean-environment reproduction [52717758883](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52717758883) passed all experiment stages. Artifact ID 18227810206; SHA-256 independently verified. Results and dataset hashes match the authoritative main run. Detailed evidence: `docs/CLEAN_ENVIRONMENT_REPRODUCTION_2026-12-30.md`.
 - The local final-submission DOCX/PDF have not yet replaced the archived GitHub manuscript binaries; exact binary upload verification remains pending.
 - Journal-specific formatting and a final target-journal check remain pending.
 - No TwinMaint-IoT software release or software DOI has been created.
