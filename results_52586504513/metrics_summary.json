@@ -1,0 +1,23 @@
+{
+  "run_id": 52586504513,
+  "dataset": "NASA C-MAPSS FD001",
+  "seed": 42,
+  "protocol": "80 fit / 20 validation engines; models refitted on all 100 training engines for official terminal-snapshot test evaluation",
+  "rul_cap_training_only": 125,
+  "rolling_window_cycles": 5,
+  "train_engines": 100,
+  "validation_engines": 20,
+  "test_engines": 100,
+  "source_file_sha256": {
+    "train_FD001.txt": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+    "test_FD001.txt": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
+    "RUL_FD001.txt": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+  },
+  "models": {
+    "random_forest": {"validation_MAE": 9.93938552719462, "validation_RMSE": 14.989685945171692, "validation_R2": 0.8708819771070988, "test_MAE": 13.779783746045624, "test_RMSE": 18.772344153237686, "test_R2": 0.7959307958124938, "test_NASA_asymmetric_score": 637.2233204967157},
+    "extra_trees": {"validation_MAE": 9.619117526617528, "validation_RMSE": 14.436795523373783, "validation_R2": 0.8802312794066997, "test_MAE": 13.678570833333328, "test_RMSE": 18.802581043781892, "test_R2": 0.7952728718439503, "test_NASA_asymmetric_score": 603.0076138050409},
+    "hist_gradient_boosting": {"validation_MAE": 10.193946229956955, "validation_RMSE": 15.212519834258947, "validation_R2": 0.8670145538739551, "test_MAE": 14.761617989400063, "test_RMSE": 19.80903045766024, "test_R2": 0.7727693581075774, "test_NASA_asymmetric_score": 724.4210248479479}
+  },
+  "selected_model_by_validation_MAE": "extra_trees",
+  "artifact_sha256": "027555b71ccdf6c8013ca576ea9e52a392c935399ab4f3d7141d319537902f24"
+}

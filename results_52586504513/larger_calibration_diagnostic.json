@@ -1,0 +1,11 @@
+{
+  "protocol": "70 fit / 10 auxiliary validation / 20 calibration engines; Extra Trees 400 trees; seed 42",
+  "auxiliary_validation_metrics": {"MAE": 11.80643271334792, "RMSE": 16.986563746225606, "R2": 0.8298401319033575},
+  "calibration_engines": 20,
+  "finite_sample_rank": 19,
+  "q90_cycles": 143.27208333333334,
+  "official_test_terminal_snapshot": {"MAE": 13.841466666666673, "RMSE": 18.786228602744707, "R2": 0.7956288157979134, "NASA_asymmetric_score_sum": 592.4150465301599},
+  "terminal_test_empirical_coverage": 1.0,
+  "mean_zero_clipped_interval_width_cycles": 218.0538083333334,
+  "caveat": "Separate sensitivity protocol, not a replacement for historical 80/10/10. Auxiliary validation is descriptive only. Benchmark coverage is not a deployment guarantee."
+}
