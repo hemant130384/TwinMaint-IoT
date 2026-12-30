@@ -26,7 +26,7 @@ Older root-level metric and prediction files are retained as historical outputs 
 
 ## Reproducibility
 
-Direct dependencies are listed in `requirements.txt`; `requirements-lock.txt` records the complete transitive package versions captured from the successful CI environment. The workflow runs on pushes to main and pull requests affecting experiment code or dependency/workflow files. The final-main locked run passed. A successful GitHub-hosted CI run is not independent clean-machine reproduction or external validation.
+Direct dependencies are listed in `requirements.txt`; `requirements-lock.txt` records the complete transitive package versions captured from the successful CI environment. The workflow runs on pushes to main and pull requests affecting experiment code or dependency/workflow files. The final-main locked run passed. The independent clean-environment reproduction on a fresh GitHub-hosted Ubuntu 26.04 VM passed (run 52717758883); see `docs/CLEAN_ENVIRONMENT_REPRODUCTION_2026-12-30.md`. This supports computational reproducibility in the documented environment, not external research-group replication or industrial validation.
 
 ## Dataset
 
