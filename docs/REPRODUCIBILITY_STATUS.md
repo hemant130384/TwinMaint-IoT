@@ -39,10 +39,17 @@ The clean-environment results and dataset hashes match the authoritative main ru
 
 Older root-level metric files are retained for traceability. They do not all represent the current main-branch run and must not be treated as the current headline results. The compact historical snapshot remains under results_52586504513/; the historical 80/10/10 results remain separately labelled.
 
+## Final manuscript binary verification
+
+The final-submission DOCX/PDF now replace the archived manuscript binaries at the repository root. The GitHub file blobs were compared with the locally finalized files using Git blob SHA-1 and matched exactly. Independently recorded local SHA-256 values:
+
+- DOCX: `804e39854efa3040d14e447332336a2ed69b84ebee4079706c0e8c3f00d5ea46`
+- PDF: `6150bf990cbe59c660ce488dc84b24fbc8e31cb6bfd5ba57585d0550c416ee94`
+
 ## Remaining release gates
 
-- Replace the archived GitHub DOCX/PDF with the final-submission copies and verify the uploaded binaries byte-for-byte.
-- Create a versioned software release and software DOI only after manuscript binary replacement and final release checks.
+- Create and verify a versioned software release with a release archive containing the intended source, data/provenance, documentation and manuscript files.
+- Mint the software DOI only from the verified versioned release and then add the resulting DOI to the repository citation metadata and release documentation.
 - Journal-specific formatting remains outside this repository-finalisation step and can be completed after a target journal is selected.
 
 DOI 10.5281/zenodo.15346912 is the NASA dataset DOI, not a software DOI. No TwinMaint-IoT software DOI has been created.
