@@ -61,3 +61,53 @@ jobs:
             ci_repeated_validation_outputs/
           if-no-files-found: error
           retention-days: 90
+
+  clean-environment-reproduction:
+    name: Independent clean-runner reproduction (Ubuntu 24.04)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out source branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - name: Create isolated virtual environment
+        run: |
+          python -m venv .venv-clean
+          . .venv-clean/bin/activate
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-lock.txt
+      - name: Record clean runtime
+        run: |
+          . .venv-clean/bin/activate
+          mkdir -p clean_reproduction_outputs
+          python --version > clean_reproduction_outputs/runtime_versions.txt
+          python -m pip freeze >> clean_reproduction_outputs/runtime_versions.txt
+          uname -a >> clean_reproduction_outputs/runtime_versions.txt
+      - name: Compile experiment scripts in isolated environment
+        run: |
+          . .venv-clean/bin/activate
+          python -m py_compile twinmaint_fd001_validated.py extended_validation.py repeated_group_validation.py
+      - name: Run main benchmark in isolated environment
+        run: |
+          . .venv-clean/bin/activate
+          python twinmaint_fd001_validated.py --data_dir . --output_dir clean_reproduction_outputs/main
+      - name: Run extended validation in isolated environment
+        run: |
+          . .venv-clean/bin/activate
+          python extended_validation.py
+      - name: Run repeated group validation in isolated environment
+        run: |
+          . .venv-clean/bin/activate
+          python repeated_group_validation.py --data_dir . --out_dir clean_reproduction_outputs/repeated
+      - name: Upload independent clean-runner outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: twinmaint-fd001-clean-reproduction-${{ github.run_id }}
+          path: |
+            clean_reproduction_outputs/
+            extended_validation_outputs/
+          if-no-files-found: error
+          retention-days: 90
