@@ -1,60 +1,65 @@
 # TwinMaint-IoT reproducibility and manuscript audit
 
-Audit updated: 29 December 2026.
+Audit updated: 30 December 2026.
 
-## 1. Repository and execution status
+## 1. Repository state and authoritative run
 
-PR #1 was merged into `main` (merge commit `82afabc5a86d812770a6c81063122567bbd603c6`). PR #2, from `audit-protocol-docs-2026-12-29`, was subsequently squash-merged into `main` on 29 December 2026 (merge commit `640be66f749a1ac9db2fa10bdae5be4fa8804114`).
+The current main branch contains the compact authoritative result snapshot under results_52586504513/. GitHub Actions run 52586504513 completed successfully on a pull-request merge ref (head 32d3fc7b9672ba7182531561fe5736dd6beab164; merge ref 105d7be777587938033284bf66c7e18ae3ac14c2). It is not a run on the final main commit and is not an independent clean-machine reproduction.
 
-Pinned GitHub Actions run [52575273897](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52575273897) completed successfully. It compiled and ran the main FD001 benchmark, five-fold grouped validation, the 70/10/20 calibration sensitivity and three-seed repeated grouped holdouts, then uploaded experiment outputs. Artifact SHA-256: `3eecd9dbc26be75017da86c25a956a629fc6e68d720579f567860a28895384e4`. This confirms execution in that GitHub-hosted environment; it is not an independent clean-machine reproduction or external validation. Direct dependencies are pinned, but transitive dependency locking and a separate clean-machine reproduction remain outstanding.
+The run installed the direct requirements, recorded the complete pip environment, compiled all three experiment scripts, ran the main three-model benchmark, extended validation and repeated group validation, and uploaded an artifact. All steps completed successfully. Artifact ID: 18172607054; size: 132,843,533 bytes; GitHub digest and independently recomputed downloaded ZIP SHA-256: 027555b71ccdf6c8013ca576ea9e52a392c935399ab4f3d7141d319537902f24.
 
-## 2. Pinned-run results
+## 2. Authoritative metrics and protocol boundaries
 
-### Common-split three-model comparison
+Common 80/20 three-model comparison (seed 42; 80 fitting and 20 validation engines; 400-tree RF and ET; 250-iteration HGB):
 
-| Model | Validation MAE | Validation RMSE | Validation R² | Test MAE | Test RMSE | Test R² | Test NASA score |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Random Forest | 9.9394 | 14.9897 | 0.8709 | 13.7798 | 18.7723 | 0.7959 | 637.2233 |
-| Extra Trees | 9.6191 | 14.4368 | 0.8802 | 13.6786 | 18.8026 | 0.7953 | 603.0076 |
-| HistGradientBoosting | 10.1939 | 15.2125 | 0.8670 | 14.7616 | 19.8090 | 0.7728 | 724.4210 |
+| Model | Validation MAE | Test MAE | Test RMSE | Test R² | NASA score |
+|---|---:|---:|---:|---:|---:|
+| Random Forest | 9.9394 | 13.7798 | 18.7723 | 0.7959 | 637.2233 |
+| Extra Trees | 9.6191 | 13.6786 | 18.8026 | 0.7953 | 603.0076 |
+| HistGradientBoosting | 10.1939 | 14.7616 | 19.8090 | 0.7728 | 724.4210 |
 
-Extra Trees is selected by validation MAE. Random Forest has slightly lower official-test RMSE and slightly higher test R²; official-test metrics are descriptive and were not used for model selection. The model configurations are not a matched-compute comparison.
+Extra Trees is selected by validation MAE. Random Forest has slightly lower official-test RMSE and higher R²; test metrics are descriptive and do not change model selection.
 
-### Five-fold GroupKFold
+Five-fold GroupKFold, Extra Trees 100 trees: MAE 11.0806 ± 0.6914; RMSE 16.2791 ± 0.7418; R² 0.8471 ± 0.0136 (mean ± sample SD).
 
-Extra Trees: MAE 11.0806 ± 0.6914; RMSE 16.2791 ± 0.7418; R² 0.8471 ± 0.0136 (mean ± sample SD). The official test set was not used in this cross-validation.
+Three repeated GroupShuffleSplit holdouts, seeds 11, 23, 37, Extra Trees 100 trees: MAE 11.2680 ± 0.1857; RMSE 16.6816 ± 0.4822; R² 0.8385 ± 0.0081. Validation engines may overlap across repeats; these are not independent replications.
 
-### Repeated grouped holdouts
+Separate 70/10/20 calibration sensitivity: 70 fit, 10 auxiliary-validation, 20 calibration engines; Extra Trees 400 trees; q90 143.2721 cycles; terminal test coverage 100/100; mean zero-clipped interval width 218.0538 cycles; test MAE 13.8415, RMSE 18.7862, R² 0.7956. Auxiliary validation is descriptive only. The interval is wide and exchangeability is uncertain because calibration trajectories are complete while official test trajectories are truncated.
 
-Seeds 11, 23 and 37 produced MAEs 11.2042, 11.1226 and 11.4773; mean ± SD 11.2680 ± 0.1857. Mean RMSE 16.6816 ± 0.4822; mean R² 0.8385 ± 0.0081. Validation groups may overlap across repetitions; these are not independent replications.
+Historical 80/10/10 Extra Trees-only protocol is separate: 80 fit, 10 auxiliary-validation, 10 calibration engines; terminal test MAE 13.8253, RMSE 18.9669, R² 0.7917; q90 61.2679; interval width 111.3775; 30-cycle alert count 19/100 observed prefixes. It is not the 80/20 three-model comparison. The separate 100-tree rerun is sensitivity-only.
 
-### 70/10/20 calibration sensitivity
+## 3. Code and workflow
 
-The split is 70 fitting / 10 auxiliary-validation / 20 calibration engines. The 10 auxiliary-validation engines are scored descriptively only and are not used for hyperparameter tuning or model selection. q90 = 143.2721 cycles (finite-sample rank 19/20); official terminal-snapshot test coverage 100/100, with mean zero-clipped interval width 218.0538 cycles. Under this separate protocol, test MAE 13.8415, RMSE 18.7862 and R² 0.7956. The interval is very wide. Calibration uses complete trajectories while official test trajectories are truncated; exchangeability is uncertain and benchmark coverage is not a deployment guarantee.
+The primary runner implements engine-disjoint GroupShuffleSplit, training-only RUL cap 125, trailing five-cycle sensor features, median imputation, three model candidates, validation-MAE selection and refitting on all 100 training engines before official terminal-snapshot evaluation. The extended script implements five-fold GroupKFold and separate 70/10/20 sensitivity. The repeated script implements three engine-disjoint holdouts. The historical 400-tree and 100-tree rerun scripts remain distinct.
 
-## 3. Manuscript reconciliation
+The 52586504513 artifact contains the three fitted model files, test predictions, ground-truth evaluation-only data, model-generated sensor replay state and validation outputs. Replay rows are explicitly model estimates plus observed sensor snapshots; they are not live twin telemetry.
 
-The revised local manuscript is `TwinMaint-IoT_Manuscript_Revised_Results_2026-12-29.docx` with a corresponding nine-page A4 PDF. Its abstract, common-split model comparison, five-fold summary, repeated holdouts, 70/10/20 calibration sensitivity, alert analysis and conclusion were checked against the pinned metrics and protocol descriptions. During this audit, two manuscript passages incorrectly called the 10-engine 70/10/20 partition “selection”; these were corrected to “auxiliary validation” and explicitly state that this partition is descriptive only. The PDF was regenerated from the corrected DOCX.
+Direct dependencies are pinned in requirements.txt. requirements-lock.txt now records the transitive versions captured from the successful run. The workflow has been updated to install the lock and trigger on main pushes as well as pull requests. A post-update main-branch run still needs to be observed and inspected. A separate clean-machine reproduction remains outstanding.
 
-The revised local manuscript has NOT yet replaced the Word/PDF files in GitHub. A further local reconciliation pass added the successful fresh GitHub Actions verification run (52586504513) to Section 6.6; the manuscript's common-split, GroupKFold, repeated-holdout and 70/10/20 calibration values were checked against the fresh run artifact. The regenerated PDF remains nine A4 pages and a page-boundary text check found no overflow. Local reconciled files: `TwinMaint-IoT_Manuscript_FreshCI_Reconciled_2026-12-30.docx` and `TwinMaint-IoT_Manuscript_FreshCI_Reconciled_2026-12-30.pdf`. Do not treat the GitHub manuscript binaries as the revised copy until replacement and verification are completed. Figure and table captions run sequentially (Figures 1–3; Tables 1–6); the regenerated PDF is nine A4 pages and visual inspection found no page-edge overflow in the figures/tables. Final journal-specific formatting cannot be confirmed without a target journal.
+## 4. Dataset integrity
 
-## 4. Reference audit — scope and limits
+Run 52586504513 recorded the same SHA-256 values as the repository manifests:
 
-The eight bibliography records were checked for bibliographic identity (title, author list, venue/year and DOI) against publisher, PubMed/PMC, IEEE and Zenodo records. The metadata for references [1]–[8] is consistent with the records located. Representative source records include PubMed for [1], the university repository/PeerJ record for [2], ScienceDirect for [3], MDPI for [4] and [5], IEEE Xplore for [6] and [8], and Zenodo for [7].
+- train_FD001.txt: 963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8
+- test_FD001.txt: 3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851
+- RUL_FD001.txt: a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca
 
-This is a bibliographic metadata check, not a complete sentence-by-sentence assessment that every source supports every claim in the manuscript. The manuscript's broad contextual statements still require scholarly judgement and a target-journal style pass. No claim of a completed full claim-to-source audit is made.
+NASA C-MAPSS FD001 is simulated turbofan run-to-failure data, not live industrial telemetry. The official test set is a fixed set of 100 truncated engine trajectories.
 
-## 5. Data, scope and publication declarations
+## 5. Manuscript and references
 
-The repository FD001 data checksums were independently recalculated and match both checksum manifests. NASA C-MAPSS FD001 is a simulated turbofan run-to-failure benchmark, not live industrial telemetry. The manuscript correctly limits the implemented work to an offline predictive-maintenance prototype and model-generated state replay; live telemetry, physical-to-virtual synchronisation, two-way control, edge profiling and industrial maintenance validation were not implemented.
+The local final-submission DOCX and PDF contain six tables and three figures. The main comparison, five-fold, repeated holdout, 70/10/20 and historical 80/10/10 values match the appropriate authoritative or historical output files. Protocols are explicitly separated. The manuscript correctly states that the implementation is an offline predictive-maintenance prototype and that the CI run was on a pull-request branch, not post-merge main or clean-machine reproduction.
 
-DOI `10.5281/zenodo.15346912` identifies the NASA dataset, not the TwinMaint-IoT software. No TwinMaint-IoT software Zenodo archive/DOI or GitHub release has yet been created. The code licence does not license the manuscript, dataset or third-party materials.
+The eight bibliography entries have been checked for bibliographic identity and metadata. The claim-audit record documents the source support reviewed for each reference. This is not a substitute for a journal-specific citation style review or independent scholarly judgement of every contextual sentence.
 
-## 6. Outstanding checks before submission
+The local final-submission DOCX/PDF are not yet the GitHub repository's archived manuscript binaries. Those binaries must be replaced only with the exact final files and verified byte-for-byte after upload.
 
-- Trigger and inspect a fresh CI run on merged `main` commit `640be66f749a1ac9db2fa10bdae5be4fa8804114`; no run is currently reported for that commit.
-- Upload the corrected local DOCX/PDF to GitHub only after final file-level verification; then verify downloaded GitHub blobs match the local files.
-- Complete sentence-level claim-to-reference review and apply the selected journal's author instructions.
-- Create and verify a versioned software release/archive and software DOI only if the authors choose to publish one.
+## 6. Release gates
 
-A successful CI run does not establish independent external validation, deployment readiness or a fully operational digital twin.
+- Observe and inspect a successful run on the updated final main branch using requirements-lock.txt.
+- Confirm its metrics and data hashes match the final manuscript and compact snapshot.
+- Perform a separate clean-environment reproduction if claiming that level of reproducibility.
+- Upload final DOCX/PDF to GitHub and verify exact binary hashes.
+- Create the versioned software release and software DOI only after these gates.
+
+DOI 10.5281/zenodo.15346912 is the NASA dataset DOI, not the TwinMaint-IoT software DOI. No software DOI has been created.
