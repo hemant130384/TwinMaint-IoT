@@ -2,9 +2,20 @@
 
 ## Authoritative main-branch verification
 
-The compact fresh result snapshot under `results_52586504513/` records the outputs from initial successful run 52586504513. A second verification ran on updated final `main`: [GitHub Actions run 52711981779](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52711981779), head commit `9f283225fa101a1ae87866cd381896976c9fd3e1`. It completed successfully on 30 December 2026. Locked dependency installation, runtime capture, compilation, main benchmark, extended validation, repeated group validation and artifact upload all passed.
+The compact result snapshot under `results_52586504513/` records outputs from initial successful run 52586504513. The final-main locked verification [52711981779](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52711981779), head commit `9f283225fa101a1ae87866cd381896976c9fd3e1`, completed successfully on 30 December 2026. Locked dependency installation, runtime capture, compilation, main benchmark, extended validation, repeated group validation and artifact upload all passed.
 
 The main-branch artifact is ID `18224023692`, size 132,843,939 bytes. Its ZIP SHA-256 was independently recomputed as `e7ba958d0bbbcccbf5a6623426803d7b7e893763719badf228916985c9b4244c`, matching GitHub's digest.
+
+## Independent clean-environment reproduction
+
+A separate run [52717758883](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52717758883) completed successfully on a fresh GitHub-hosted Ubuntu 26.04 VM with Python 3.11.18 and a newly created virtual environment. It installed the complete locked dependency set and passed compilation, the primary three-model benchmark, extended validation, repeated grouped validation and artifact upload.
+
+- Artifact ID: `18227810206`
+- Artifact size: 132,844,122 bytes
+- Independently recomputed artifact ZIP SHA-256: `fef193e8d3396b38a0bec72f286af6cc12b26a54ebc78096f421921ffbc49a0c`
+- Dataset hashes and experiment summaries match the authoritative main run to reported precision.
+
+This is a clean-runner computational reproduction in the documented GitHub-hosted environment, not independent research-group replication, cross-platform validation or industrial validation.
 
 ## Main 80/20 three-model benchmark
 
@@ -24,7 +35,7 @@ Extra Trees is selected by validation MAE. Random Forest has slightly lower test
 - Three repeated GroupShuffleSplit holdouts (seeds 11, 23, 37), Extra Trees 100 trees: MAE 11.2680 ± 0.1857; RMSE 16.6816 ± 0.4822; R² 0.8385 ± 0.0081. Validation engines may overlap; these are not independent replications.
 - Separate 70/10/20 calibration sensitivity, Extra Trees 400 trees: q90 143.2721 cycles; terminal test coverage 100/100; mean zero-clipped interval width 218.0538 cycles; test MAE 13.8415, RMSE 18.7862, R² 0.7956. Auxiliary validation is descriptive only. The interval is wide; exchangeability is uncertain because calibration uses complete trajectories and test trajectories are truncated.
 
-The main-branch run reproduced these metrics to reported precision. Both fresh runs record the same dataset hashes as the repository manifests.
+The main-branch and clean-environment runs reproduced these metrics to reported precision. Both record the same dataset hashes as the repository manifests.
 
 ## Historical protocol separation
 
@@ -40,9 +51,8 @@ NASA C-MAPSS FD001 is simulated turbofan run-to-failure data, not live industria
 
 ## Remaining release gates
 
-1. Complete a separate clean-environment reproduction if claiming independent clean-machine reproducibility.
-2. Replace archived DOCX/PDF only with the exact final-submission files and verify their binary hashes after upload.
-3. Apply journal-specific formatting after a target journal is selected.
-4. Create the software release and software DOI only after these checks.
+1. Replace archived DOCX/PDF only with the exact final-submission files and verify their binary hashes after upload.
+2. Complete journal-specific formatting after a target journal is selected.
+3. Create the software release and software DOI only after the binary replacement and final release checks.
 
 DOI `10.5281/zenodo.15346912` is the NASA dataset DOI, not a TwinMaint-IoT software DOI. No software DOI has been created.
