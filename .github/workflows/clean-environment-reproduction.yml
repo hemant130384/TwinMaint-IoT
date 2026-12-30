@@ -1,0 +1,55 @@
+name: Clean-environment reproduction
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/clean-environment-reproduction.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clean-reproduction:
+    # A new GitHub-hosted VM is provisioned for each run; no prior workspace or
+    # cached project environment is reused.
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out exact main-branch commit
+        uses: actions/checkout@v4
+      - name: Set up isolated Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+          cache: 'false'
+      - name: Create fresh virtual environment
+        run: python -m venv .venv
+      - name: Install exact locked dependencies in fresh environment
+        run: |
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install --no-cache-dir -r requirements-lock.txt
+      - name: Record environment and dependency versions
+        run: |
+          mkdir -p clean_reproduction_outputs
+          .venv/bin/python --version > clean_reproduction_outputs/runtime_versions.txt
+          .venv/bin/python -m pip freeze >> clean_reproduction_outputs/runtime_versions.txt
+      - name: Compile experiment scripts
+        run: |
+          .venv/bin/python -m py_compile twinmaint_fd001_validated.py extended_validation.py repeated_group_validation.py
+      - name: Run primary three-model benchmark
+        run: .venv/bin/python twinmaint_fd001_validated.py --data_dir . --output_dir clean_reproduction_outputs/main
+      - name: Run extended validation
+        run: .venv/bin/python extended_validation.py
+      - name: Run repeated grouped validation
+        run: .venv/bin/python repeated_group_validation.py --data_dir . --out_dir clean_reproduction_outputs/repeated
+      - name: Upload clean-environment outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: twinmaint-clean-environment-reproduction-${{ github.run_id }}
+          path: |
+            clean_reproduction_outputs/
+            extended_validation_outputs/
+          if-no-files-found: error
+          retention-days: 90
