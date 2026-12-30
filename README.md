@@ -6,7 +6,12 @@ This repository is the reproducibility companion for an offline predictive-maint
 
 ## Manuscript
 
-The Word/PDF copies currently stored in this repository are an earlier archived revision. The final-submission copies have been prepared and cross-checked locally but have not yet replaced these repository binaries. Do not cite the archived repository copies as the final manuscript.
+The final-submission Word and PDF manuscripts are now present at the repository root. Their uploaded Git blobs were checked against the locally finalized files and match byte-for-byte:
+
+- `TwinMaint-IoT Manuscript.docx` — SHA-256 `804e39854efa3040d14e447332336a2ed69b84ebee4079706c0e8c3f00d5ea46`
+- `TwinMaint-IoT Manuscript.pdf` — SHA-256 `6150bf990cbe59c660ce488dc84b24fbc8e31cb6bfd5ba57585d0550c416ee94`
+
+The repository copies are the final-submission versions; journal-specific formatting remains for the target-journal stage.
 
 ## Scope and limitations
 
