@@ -1,10 +1,10 @@
 # Results reconciliation and provenance — 30 December 2026
 
-## Authoritative run
+## Authoritative main-branch verification
 
-The compact authoritative result snapshot is stored under `results_52586504513/` and corresponds to GitHub Actions run [52586504513](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52586504513). The run completed successfully on a pull-request merge ref based on main. It is not a post-merge run on the final main commit and is not independent clean-machine reproduction.
+The compact result snapshot under `results_52586504513/` records the fresh experiment outputs from run 52586504513. A second verification was then run on the updated final `main` branch with the complete dependency lock: GitHub Actions run [52711981779](https://github.com/hemant130384/TwinMaint-IoT/actions/runs/52711981779), head commit `9f283225fa101a1ae87866cd381896976c9fd3e1`. It completed successfully on 30 December 2026. All steps passed: locked dependency installation, runtime capture, compilation, main three-model benchmark, extended validation, repeated group validation and artifact upload.
 
-The full Actions artifact was downloaded and inspected. It contains 16 files, including three fitted model files, prediction-level outputs, model-generated sensor replay state, five-fold validation, calibration diagnostics and repeated-holdout outputs. Artifact ID: 18172607054; size: 132,843,533 bytes. The ZIP SHA-256 was independently recomputed as `027555b71ccdf6c8013ca576ea9e52a392c935399ab4f3d7141d319537902f24`, matching GitHub's recorded digest.
+The main-branch artifact is ID `18224023692`, named `twinmaint-fd001-experiment-outputs-52711981779`, size 132,843,939 bytes. Its ZIP SHA-256 was independently recomputed as `e7ba958d0bbbcccbf5a6623426803d7b7e893763719badf228916985c9b4244c`, matching GitHub's recorded digest. The prior PR-run artifact 52586504513 was also downloaded, inspected and hash-verified.
 
 ## Main 80/20 three-model benchmark
 
@@ -24,13 +24,15 @@ Extra Trees is selected by validation MAE. Random Forest has slightly lower test
 - Three repeated engine-disjoint GroupShuffleSplit holdouts (seeds 11, 23, 37), Extra Trees 100 trees: MAE 11.2680 ± 0.1857; RMSE 16.6816 ± 0.4822; R² 0.8385 ± 0.0081. Validation engines may overlap across repeats; these are not independent external replications.
 - Separate 70/10/20 calibration sensitivity, Extra Trees 400 trees: q90 143.2721 cycles; terminal test empirical coverage 100/100; mean zero-clipped interval width 218.0538 cycles; test MAE 13.8415, RMSE 18.7862, R² 0.7956. The interval is wide; exchangeability is uncertain because calibration uses complete run-to-failure trajectories while test trajectories are truncated.
 
+The successful main-branch run 52711981779 reproduced these metrics to the reported precision. The fresh artifact records the same three dataset SHA-256 values as the prior fresh run and repository manifests.
+
 ## Historical results and protocol separation
 
 The historical 80/10/10 Extra Trees-only protocol is distinct from the common 80/20 three-model comparison and the 70/10/20 sensitivity. It uses 80 fit, 10 auxiliary-validation and 10 calibration engines; the auxiliary-validation result is descriptive only. Its historical terminal test metrics are MAE 13.8253, RMSE 18.9669 and R² 0.7917; q90 is 61.2679 cycles, mean interval width is 111.3775 cycles, and the 30-cycle alert rule generated 19 alerts in 100 observed prefixes (11 first alerts at actual RUL ≤30; 8 earlier; 81 no alert within observed prefix). No-alert cases are not confirmed misses because test trajectories are truncated. The separate 100-tree 80/10/10 rerun is sensitivity-only. Older root-level files are retained for traceability and must not be mixed with the current result snapshot.
 
 ## Data and scope
 
-The three source dataset hashes recorded in the fresh run metrics match the repository manifests:
+The source dataset hashes recorded in both fresh CI runs match the repository manifests:
 - train_FD001.txt: `963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8`
 - test_FD001.txt: `3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851`
 - RUL_FD001.txt: `a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca`
@@ -39,10 +41,9 @@ The benchmark is simulated turbofan run-to-failure data, not live industrial tel
 
 ## Remaining release gates
 
-1. Run and inspect the updated reproducibility workflow on the final merged main branch using `requirements-lock.txt`.
-2. Confirm the new run's metrics and data hashes match the manuscript and compact result snapshot.
-3. Complete a separate clean-environment reproduction if claiming that level of reproducibility.
-4. Replace the archived DOCX/PDF only with the exact final-submission files and verify their binary hashes after upload.
-5. Create the software release and software DOI only after these checks.
+1. Complete a separate clean-environment reproduction if claiming independent clean-machine reproducibility.
+2. Replace the archived DOCX/PDF only with the exact final-submission files and verify their binary hashes after upload.
+3. Complete journal-specific formatting after the target journal is selected.
+4. Create the software release and software DOI only after these checks.
 
 DOI `10.5281/zenodo.15346912` is the NASA dataset DOI, not a TwinMaint-IoT software DOI. No software DOI has been created.
