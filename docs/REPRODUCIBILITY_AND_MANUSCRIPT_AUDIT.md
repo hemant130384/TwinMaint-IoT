@@ -63,3 +63,16 @@ The local final-submission DOCX/PDF are not yet the GitHub repository's archived
 - Create the versioned software release and software DOI only after these gates.
 
 DOI `10.5281/zenodo.15346912` is the NASA dataset DOI, not the TwinMaint-IoT software DOI. No software DOI has been created.
+
+
+## Final visual cross-check — 30 December 2026
+
+A second page-by-page visual inspection identified a stale metric pair in Figure 3's workflow graphic: the graphic still displayed an earlier validation MAE and earlier Extra Trees test metrics, although the abstract and result tables already reflected the authoritative final-main run. The embedded graphic was corrected to validation MAE 9.6191 cycles and terminal test MAE 13.6786, RMSE 18.8026 and R² 0.7953.
+
+The corrected local files were regenerated and checked:
+- DOCX SHA-256: `b071bf635a53ab084ba99ee41c6fce5ffe2a494c6660cb075e860f0ac40f8ee9`
+- PDF SHA-256: `b75628296c30d970b6e372132cd1b625c88e5286085459bbcd3f0da64bae27e3`
+- PDF: 9 A4 pages; DOCX: 6 tables and 3 embedded figures.
+- Extracted PDF text contains the authoritative metrics and no longer contains the superseded Figure 3 values.
+
+These corrected binaries are local outputs at this stage. The two existing root-level GitHub manuscript binaries have not yet been replaced or verified byte-for-byte. Do not cite the local hashes as GitHub archive hashes.
