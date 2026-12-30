@@ -70,8 +70,8 @@ DOI `10.5281/zenodo.15346912` is the NASA dataset DOI, not the TwinMaint-IoT sof
 A second page-by-page visual inspection identified a stale metric pair in Figure 3's workflow graphic: the graphic still displayed an earlier validation MAE and earlier Extra Trees test metrics, although the abstract and result tables already reflected the authoritative final-main run. The embedded graphic was corrected to validation MAE 9.6191 cycles and terminal test MAE 13.6786, RMSE 18.8026 and R² 0.7953.
 
 The corrected local files were regenerated and checked:
-- DOCX SHA-256: `b071bf635a53ab084ba99ee41c6fce5ffe2a494c6660cb075e860f0ac40f8ee9`
-- PDF SHA-256: `b75628296c30d970b6e372132cd1b625c88e5286085459bbcd3f0da64bae27e3`
+- DOCX SHA-256: `8edeccfebf9c8f2163476e5609cf761ddea0b16dd8693eec081c9788ef9a6021`
+- PDF SHA-256: `ca70f1e45d297bc8e7ab31662b1e7edf3dddcc39a0153ac0f26b688a1305705f`
 - PDF: 9 A4 pages; DOCX: 6 tables and 3 embedded figures.
 - Extracted PDF text contains the authoritative metrics and no longer contains the superseded Figure 3 values.
 
