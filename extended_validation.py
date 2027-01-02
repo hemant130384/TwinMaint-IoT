@@ -8,7 +8,7 @@ from sklearn.model_selection import GroupKFold, GroupShuffleSplit
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from twinmaint_fd001_validated import read_cmapss, add_train_target, add_features, SENSORS, COLS
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parent  # repository-rooted paths for reproducible execution
 DATA=ROOT
 OUT=ROOT/'extended_validation_outputs'
 OUT.mkdir(parents=True, exist_ok=True)
